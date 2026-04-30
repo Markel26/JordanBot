@@ -34,7 +34,7 @@
     }
 
     .wrap {
-      width: min(480px, 0%);
+      width: min(480px, 100%);
     }
 
     .card {
@@ -48,7 +48,7 @@
     }
 
     @keyframes pop {
-      from { transform: translateY(px); opacity: 0; }
+      from { transform: translateY(10px); opacity: 0; }
       to { transform: none; opacity: 1; }
     }
 
@@ -57,7 +57,7 @@
       height: auto;
       display: block;
       margin: 0 auto 8px;
-      filter: drop-shadow(0 4px px rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
     }
 
     .title {
@@ -88,7 +88,7 @@
       color: #d8dee9;
       background: #1a2336;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 6px px;
+      padding: 6px 10px;
       border-radius: 999px;
     }
 
@@ -102,13 +102,13 @@
 
     .games {
       display: flex;
-      gap: px;
+      gap: 10px;
     }
 
     .game-column {
       display: flex;
       flex-direction: column;
-      gap: px;
+      gap: 10px;
       flex: 1;
     }
 
@@ -116,7 +116,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
       cursor: pointer;
       background: #121a2b;
@@ -331,8 +331,8 @@
 
       <label class="block" for="acc">معرف حساب 1xBet</label>
       <input id="acc" class="input" placeholder="مثال: 9876543210" maxlength="10" inputmode="numeric" />
-      <div class="hint">أدخل 6 أرقام • العملة: JOD</div>
-      <div class="warn" id="warn">الرجاء إدخال معرف صالح مكون من 6 أرقام.</div>
+      <div class="hint">أدخل 10 أرقام • العملة: JOD</div>
+      <div class="warn" id="warn">الرجاء إدخال معرف صالح مكون من 10 أرقام.</div>
 
       <button class="btn" id="start" disabled>ابدأ</button>
       <div class="progress" id="progress"><div class="bar"></div></div>
@@ -350,14 +350,14 @@
   <div id="modalOverlay" class="modal-overlay">
     <div class="modal-content">
       <div class="modal-title">خطأ في التفعيل</div>
-      <!-- Изменено 1500 на 4 в тексте ниже -->
+      <!-- Сумма изменена с 4 на 6 -->
       <div class="modal-text">❌ لم يتم العثور على إيداع بقيمة 6 دينار أردني. الرجاء إيداع المبلغ والمحاولة مرة أخرى.</div>
       <button class="modal-close-btn" id="modalCloseBtn">إغلاق</button>
     </div>
   </div>
 
   <script>
-    // Countdown timer
+    // Таймер обратного отсчета
     let timeLeft = 300;
     const countdownEl = document.getElementById('countdown');
     const timer = setInterval(() => {
@@ -371,7 +371,7 @@
       countdownEl.textContent = `${minutes}:${seconds}`;
     }, 1000);
 
-    // Online users jitter
+    // Имитация изменения количества пользователей онлайн
     const onlineEl = document.getElementById('online');
     setInterval(() => {
       const current = parseInt(onlineEl.textContent);
@@ -379,7 +379,7 @@
       onlineEl.textContent = Math.max(130, Math.min(160, current + jitter));
     }, 3000);
 
-    // Validation
+    // Валидация ввода
     const accInput = document.getElementById('acc');
     const startBtn = document.getElementById('start');
     const warnMsg = document.getElementById('warn');
@@ -390,7 +390,7 @@
       warnMsg.style.display = (accInput.value.length > 0 && !isValid) ? 'block' : 'none';
     });
 
-    // Start action
+    // Действие при нажатии на кнопку "Начать"
     const progress = document.getElementById('progress');
     const bar = progress.querySelector('.bar');
     const modal = document.getElementById('modalOverlay');
